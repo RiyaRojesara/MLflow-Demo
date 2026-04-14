@@ -1,0 +1,16 @@
+name: mlflow-iris-demo
+
+conda_env: conda.yaml
+
+entry_points:
+  train:
+    parameters:
+      n_estimators: {type: int, default: 100}
+      max_depth: {type: int, default: 5}
+      test_size: {type: float, default: 0.2}
+    command: "python src/01_experiment_tracking.py --n_estimators {n_estimators} --max_depth {max_depth}"
+
+  tune:
+    parameters:
+      n_trials: {type: int, default: 10}
+    command: "python src/03_hyperparam_tuning.py --n_trials {n_trials}"
